@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Propiedades Inmobiliarias</title>
+    
+    <!-- ===== ESTILOS CSS ===== -->
+    <style>
+        /* Reset básico */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f0f2f5;
+            padding: 40px 20px;
+        }
+
+        /* Contenedor principal */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Título de la página */
+        .page-title {
+            text-align: center;
+            font-size: 36px;
+            color: #1a1a2e;
+            margin-bottom: 10px;
+        }
+
+        .page-subtitle {
+            text-align: center;
+            color: #6c757d;
+            margin-bottom: 40px;
+            font-size: 18px;
+        }
+
+        /* ===== GRID DE PROPIEDADES ===== */
+        .properties-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        /* ===== TARJETA DE PROPIEDAD ===== */
+        .property-card {
+            background: #ffffff;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .property-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Imagen */
+        .property-image {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* Contenido de la tarjeta */
+        .property-body {
+            padding: 20px 22px 25px;
+        }
+
+        /* Etiqueta de estado */
+        .property-status {
+            display: inline-block;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            padding: 4px 14px;
+            border-radius: 20px;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+        }
+
+        .status-available {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-sold {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .status-reserved {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        /* Título */
+        .property-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: #1a1a2e;
+            margin-bottom: 6px;
+        }
+
+        /* Dirección */
+        .property-address {
+            font-size: 14px;
+            color: #6c757d;
+            margin-bottom: 12px;
+        }
+
+        /* Descripción */
+        .property-description {
+            font-size: 14px;
+            color: #495057;
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+
+        /* ===== CARACTERÍSTICAS ===== */
+        .property-features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            background: #f8f9fa;
+            padding: 14px;
+            border-radius: 12px;
+            margin-bottom: 16px;
+        }
+
+        .feature-item {
+            text-align: center;
+        }
+
+        .feature-icon {
+            font-size: 20px;
+            display: block;
+        }
+
+        .feature-value {
+            font-size: 18px;
+            font-weight: 700;
+            color: #1a1a2e;
+            margin-top: 2px;
+        }
+
+        .feature-label {
+            font-size: 11px;
+            color: #6c757d;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        /* ===== PIE DE TARJETA ===== */
+        .property-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #e9ecef;
+            padding-top: 16px;
+            margin-top: 4px;
+        }
+
+        .property-price {
+            font-size: 26px;
+            font-weight: 700;
+            color: #2d6a4f;
+        }
+
+        .property-price .currency {
+            font-size: 14px;
+            font-weight: 400;
+            color: #6c757d;
+        }
+
+        .btn-details {
+            background: #2d6a4f;
+            color: #fff;
+            border: none;
+            padding: 9px 22px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .btn-details:hover {
+            background: #1b4332;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .properties-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .page-title {
+                font-size: 28px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .property-features {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 5px;
+                padding: 10px;
+            }
+
+            .property-footer {
+                flex-direction: column;
+                gap: 12px;
+                align-items: stretch;
+            }
+
+            .btn-details {
+                width: 100%;
+            }
+
+            .property-price {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    
+    <!-- Título de la página -->
+    <h1 class="page-title">🏠 Propiedades Destacadas</h1>
+    <p class="page-subtitle">Encuentra la casa de tus sueños en las mejores ubicaciones</p>
+
+    <!-- ===== GRID DE PROPIEDADES ===== -->
+    <div class="properties-grid">
+
+        <!-- ========================================================= -->
+        <!-- PROPIEDAD 1 -->
+        <!-- ========================================================= -->
+        <div class="property-card">
+            <img 
+                src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=800&auto=format&fit=crop" 
+                alt="Villa Moderna"
+                class="property-image"
+            >
+            <div class="property-body">
+                <span class="property-status status-available">✅ Disponible</span>
+                <h3 class="property-title">Villa Moderna</h3>
+                <div class="property-address">📍 Calle Principal #123, Ciudad Jardín</div>
+                <p class="property-description">
+                    Hermosa villa con acabados de lujo, jardín privado y piscina. Ideal para familias que buscan confort y exclusividad.
+                </p>
+                
+                <div class="property-features">
+                    <div class="feature-item">
+                        <span class="feature-icon">🛏️</span>
+                        <div class="feature-value">4</div>
+                        <div class="feature-label">Habitaciones</div>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">🚿</span>
+                        <div class="feature-value">3</div>
+                        <div class="feature-label">Baños</div>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">📐</span>
+                        <div class="feature-value">280</div>
+                        <div class="feature-label">m²</div>
+                    </div>
+                </div>
+
+                <div class="property-footer">
+                    <div class="property-price">
+                        $450,000 <span class="currency">USD</span>
+                    </div>
+                    <button class="btn-details">Ver detalles</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- PROPIEDAD 2 -->
+        <!-- ========================================================= -->
+        <div class="property-card">
+            <img 
+                src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=800&auto=format&fit=crop" 
+                alt="Casa Familiar"
+                class="property-image"
+            >
+            <div class="property-body">
+                <span class="property-status status-reserved">🔵 Reservada</span>
+                <h3 class="property-title">Casa Familiar</h3>
+                <div class="property-address">📍 Avenida Los Pinos #456, Bosques del Sur</div>
+                <p class="property-description">
+                    Amplia casa con gran patio trasero, ideal para niños y mascotas. Cerca de colegios y zonas comerciales.
+                </p>
+                
+                <div class="property-features">
+                    <div class="feature-item">
+                        <span class="feature-icon">🛏️</span>
+                        <div class="feature-value">5</div>
+                        <div class="feature-label">Habitaciones</div>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">🚿</span>
+                        <div class="feature-value">4</div>
+                        <div class="feature-label">Baños</div>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">📐</span>
+                        <div class="feature-value">350</div>
+                        <div class="feature-label">m²</div>
+                    </div>
+                </div>
+
+                <div class="property-footer">
+                    <div class="property-price">
+                        $580,000 <span class="currency">USD</span>
+                    </div>
+                    <button class="btn-details">Ver detalles</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- PROPIEDAD 3 -->
+        <!-- ========================================================= -->
+        <div class="property-card">
+            <img 
+                src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=800&auto=format&fit=crop" 
+                alt="Apartamento de Lujo"
+                class="property-image"
+            >
+            <div class="property-body">
+                <span class="property-status status-sold">❌ Vendido</span>
+                <h3 class="property-title">Apartamento de Lujo</h3>
+                <div class="property-address">📍 Calle del Mar #789, Puerto Azul</div>
+                <p class="property-description">
+                    Espectacular apartamento frente al mar con acabados premium, terraza panorámica y acceso directo a la playa.
+                </p>
+                
+                <div class="property-features">
+                    <div class="feature-item">
+                        <span class="feature-icon">🛏️</span>
+                        <div class="feature-value">3</div>
+                        <div class="feature-label">Habitaciones</div>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">🚿</span>
+                        <div class="feature-value">2</div>
+                        <div class="feature-label">Baños</div>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">📐</span>
+                        <div class="feature-value">180</div>
+                        <div class="feature-label">m²</div>
+                    </div>
+                </div>
+
+                <div class="property-footer">
+                    <div class="property-price">
+                        $320,000 <span class="currency">USD</span>
+                    </div>
+                    <button class="btn-details" style="background: #6c757d; cursor: not-allowed;" disabled>
+                        No disponible
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <!-- Fin del grid -->
+</div>
+<!-- Fin del container -->
+
+<!-- ===== JAVASCRIPT ===== -->
+<script>
+    // ============================================================
+    // FUNCIONES PARA INTERACTIVIDAD
+    // ============================================================
+
+    // 1. Función para mostrar detalles de la propiedad
+    function showPropertyDetails(propertyElement) {
+        // Obtener datos de la tarjeta
+        const title = propertyElement.querySelector('.property-title').textContent;
+        const address = propertyElement.querySelector('.property-address').textContent;
+        const price = propertyElement.querySelector('.property-price').textContent.trim();
+        const status = propertyElement.querySelector('.property-status').textContent.trim();
+        
+        // Mostrar alerta con la información
+        alert(
+            `🏠 ${title}\n` +
+            `${address}\n\n` +
+            `💰 Precio: ${price}\n` +
+            `📌 Estado: ${status}\n\n` +
+            `📩 Para más información, contáctanos al (555) 123-4567`
+        );
+    }
+
+    // 2. Asignar evento a todos los botones "Ver detalles"
+    document.addEventListener('DOMContentLoaded', function() {
+        const buttons = document.querySelectorAll('.btn-details:not([disabled])');
+        
+        buttons.forEach(button => {
+            button.addEventListener('click', function(e) {
+                // Buscar la tarjeta padre
+                const card = this.closest('.property-card');
+                if (card) {
+                    showPropertyDetails(card);
+                }
+            });
+        });
+
+        console.log('✅ Propiedades cargadas correctamente');
+        console.log(`📊 Total de propiedades: ${document.querySelectorAll('.property-card').length}`);
+    });
+
+    // 3. Función para filtrar propiedades por estado (ejemplo)
+    function filterProperties(status) {
+        const cards = document.querySelectorAll('.property-card');
+        let count = 0;
+        
+        cards.forEach(card => {
+            const statusElement = card.querySelector('.property-status');
+            const cardStatus = statusElement.textContent.trim();
+            
+            // Determinar el estado real
+            let realStatus = '';
+            if (cardStatus.includes('Disponible') || cardStatus.includes('✅')) realStatus = 'available';
+            else if (cardStatus.includes('Reservada') || cardStatus.includes('🔵')) realStatus = 'reserved';
+            else if (cardStatus.includes('Vendido') || cardStatus.includes('❌')) realStatus = 'sold';
+            
+            // Mostrar u ocultar
+            if (status === 'all' || realStatus === status) {
+                card.style.display = 'block';
+                count++;
+            } else {
+                card.style.display = 'none';
+            }
+        });
+        
+        console.log(`🔍 Mostrando ${count} propiedades con estado: ${status}`);
+    }
+
+    // Ejemplo de uso (descomenta para probar):
+    // filterProperties('available'); // Muestra solo disponibles
+    // filterProperties('all'); // Muestra todas
+
+    console.log('🎯 JavaScript listo para usar');
+</script>
+
+</body>
+</html>
